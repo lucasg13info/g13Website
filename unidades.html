@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nossas Unidades — G13 BJJ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --red: #CC0000; --red-dark: #8B0000; --red-bright: #FF2222;
+    --black: #0A0A0A; --black-mid: #111; --black-card: #181818;
+    --gray-mid: #444; --gray-light: #888; --white: #F5F0EB;
+    --wb: rgba(245,240,235,0.09); --wb2: rgba(245,240,235,0.18);
+  }
+  html { scroll-behavior: smooth; }
+  body { background:var(--black); color:var(--white); font-family:'Barlow',sans-serif; font-weight:300; overflow-x:hidden; min-height:100vh; }
+  body::after { content:''; position:fixed; inset:0; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E"); pointer-events:none; z-index:999; }
+
+  /* NAV */
+  nav { position:fixed; top:0; left:0; right:0; z-index:900; height:68px; display:flex; align-items:center; justify-content:space-between; padding:0 3rem; background:rgba(10,10,10,0.96); backdrop-filter:blur(16px); border-bottom:1px solid var(--wb); }
+  .nav-logo { font-family:'Bebas Neue',sans-serif; font-size:1.9rem; color:var(--white); text-decoration:none; }
+  .nav-logo span { color:var(--red); }
+  .nav-links { display:flex; gap:2.5rem; list-style:none; }
+  .nav-links a { font-family:'Barlow Condensed',sans-serif; font-size:.8rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--gray-light); text-decoration:none; transition:color .2s; }
+  .nav-links a:hover { color:var(--white); }
+  .nav-links a.active { color:var(--red); }
+  .nav-cta { font-family:'Barlow Condensed',sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; background:var(--red); color:var(--white); border:none; padding:.55rem 1.3rem; cursor:pointer; text-decoration:none; transition:background .2s; }
+  .nav-cta:hover { background:var(--red-bright); }
+
+  /* LAYOUT */
+  .page-hero { padding-top:68px; display:grid; grid-template-columns:400px 1fr; min-height:100vh; }
+
+  /* LEFT PANEL */
+  .left-panel { display:flex; flex-direction:column; padding:3rem 2.5rem 3rem 3rem; border-right:1px solid var(--wb); position:sticky; top:68px; height:calc(100vh - 68px); overflow-y:auto; scrollbar-width:none; }
+  .left-panel::-webkit-scrollbar { display:none; }
+
+  .panel-eyebrow { font-family:'Barlow Condensed',sans-serif; font-size:.68rem; font-weight:700; letter-spacing:.25em; text-transform:uppercase; color:var(--gray-light); margin-bottom:.5rem; display:flex; align-items:center; gap:.6rem; }
+  .panel-eyebrow::before { content:''; display:block; width:20px; height:1px; background:var(--red); }
+
+  .panel-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(2.8rem,4.5vw,4rem); line-height:.9; margin-bottom:.7rem; }
+  .panel-title em { font-style:normal; color:var(--red); }
+
+  .panel-sub { font-size:.82rem; color:var(--gray-light); margin-bottom:2rem; line-height:1.7; }
+
+  /* TABS */
+  .search-tabs { display:flex; margin-bottom:1.75rem; border-bottom:1px solid var(--wb); }
+  .stab { font-family:'Barlow Condensed',sans-serif; font-size:.75rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--gray-mid); background:transparent; border:none; padding:.6rem 1.1rem; cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; transition:all .2s; }
+  .stab:hover { color:var(--gray-light); }
+  .stab.active { color:var(--white); border-bottom-color:var(--red); }
+
+  /* PANELS */
+  .loc-panel, .zip-panel { display:none; }
+  .loc-panel.active, .zip-panel.active { display:block; }
+
+  /* DROPDOWNS */
+  .dropdown-group { display:flex; flex-direction:column; gap:0; margin-bottom:1.5rem; }
+  .dropdown-wrap { position:relative; border-bottom:1px solid var(--wb2); transition:border-color .2s; }
+  .dropdown-wrap:hover { border-color:rgba(204,0,0,.4); }
+  .dropdown-wrap.open { border-color:var(--red); }
+  .dropdown-label { font-family:'Barlow Condensed',sans-serif; font-size:.6rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--gray-mid); display:block; padding:.85rem 0 .2rem; }
+  .dropdown-btn { width:100%; background:transparent; border:none; color:var(--white); font-family:'Barlow',sans-serif; font-size:.9rem; text-align:left; padding:.2rem 2rem .85rem 0; cursor:pointer; display:flex; align-items:center; justify-content:space-between; position:relative; outline:none; }
+  .dropdown-btn .arrow { position:absolute; right:0; top:50%; transform:translateY(-50%); font-size:.55rem; color:var(--gray-mid); transition:transform .25s,color .2s; }
+  .dropdown-wrap.open .arrow { transform:translateY(-50%) rotate(180deg); color:var(--red); }
+  .dropdown-list { display:none; position:absolute; top:100%; left:0; right:0; z-index:50; background:var(--black-card); border:1px solid var(--wb2); border-top:2px solid var(--red); max-height:200px; overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--red) transparent; }
+  .dropdown-list.open { display:block; }
+  .dropdown-list li { list-style:none; font-size:.86rem; color:var(--gray-light); padding:.6rem 1rem; cursor:pointer; transition:background .15s,color .15s; border-bottom:1px solid var(--wb); }
+  .dropdown-list li:last-child { border-bottom:none; }
+  .dropdown-list li:hover { background:rgba(204,0,0,.08); color:var(--white); }
+  .dropdown-list li.selected { color:var(--red); }
+
+  /* ZIP */
+  .zip-input-wrap { border-bottom:1px solid var(--wb2); margin-bottom:1.5rem; transition:border-color .2s; }
+  .zip-input-wrap:focus-within { border-color:var(--red); }
+  .zip-label { font-family:'Barlow Condensed',sans-serif; font-size:.6rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--gray-mid); display:block; padding:.85rem 0 .2rem; }
+  .zip-input { width:100%; background:transparent; border:none; color:var(--white); font-family:'Barlow',sans-serif; font-size:.9rem; padding:.2rem 0 .85rem; outline:none; }
+  .zip-input::placeholder { color:var(--gray-mid); }
+
+  /* SEARCH BTN */
+  .search-btn { width:100%; font-family:'Bebas Neue',sans-serif; font-size:1.05rem; letter-spacing:.12em; background:var(--red); color:var(--white); border:none; padding:.95rem; cursor:pointer; transition:background .2s; margin-top:.25rem; }
+  .search-btn:hover { background:var(--red-bright); }
+
+  /* RESULTS */
+  .results-summary { margin-top:1.5rem; padding-top:1.25rem; border-top:1px solid var(--wb); }
+  .rs-num { font-family:'Bebas Neue',sans-serif; font-size:2.2rem; color:var(--red); line-height:1; display:block; }
+  .rs-label { font-family:'Barlow Condensed',sans-serif; font-size:.65rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--gray-mid); margin-top:.2rem; display:block; }
+
+  /* PANEL STATS */
+  .panel-stats { display:flex; gap:1.75rem; padding:1.25rem 0; border-top:1px solid var(--wb); margin-top:auto; }
+  .ps-item .n { font-family:'Bebas Neue',sans-serif; font-size:1.7rem; color:var(--white); line-height:1; display:block; }
+  .ps-item .l { font-family:'Barlow Condensed',sans-serif; font-size:.62rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--gray-mid); margin-top:.15rem; display:block; }
+
+  /* RIGHT PANEL */
+  .right-panel { display:flex; flex-direction:column; padding:2.5rem 3.5rem 3rem 3.5rem; }
+
+  /* MAP */
+  .map-area { margin-bottom:2.5rem; }
+  .map-container { width:100%; position:relative; background:var(--black-mid); border:1px solid var(--wb); padding:1rem; }
+  .world-map-svg { width:100%; display:block; }
+  .map-dot { fill:rgba(245,240,235,0.1); }
+  .map-dot.active { fill:var(--red); }
+  .map-dot.pulse { animation:pdot 2.2s ease-in-out infinite; }
+  @keyframes pdot { 0%,100%{opacity:1;r:3.5} 50%{opacity:.45;r:3} }
+
+  /* LIST AREA */
+  .list-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:1.25rem; padding-bottom:.9rem; border-bottom:1px solid var(--wb); }
+  .list-title { font-family:'Bebas Neue',sans-serif; font-size:1.5rem; letter-spacing:.04em; }
+  .list-title span { color:var(--red); }
+  .view-toggle { display:flex; gap:2px; }
+  .vtog { background:transparent; border:1px solid var(--wb); color:var(--gray-mid); padding:.32rem .55rem; cursor:pointer; font-size:.78rem; transition:all .2s; }
+  .vtog.active, .vtog:hover { background:var(--red); border-color:var(--red); color:var(--white); }
+
+  /* GRID */
+  .units-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--wb); }
+  .units-grid.list-mode { grid-template-columns:1fr; }
+
+  /* CARD */
+  .unit-card { background:var(--black-card); padding:1.4rem; transition:background .18s; cursor:pointer; position:relative; overflow:hidden; }
+  .unit-card:hover { background:#1d1d1d; }
+  .unit-card::before { content:''; position:absolute; top:0; left:0; width:0; height:2px; background:var(--red); transition:width .3s; }
+  .unit-card:hover::before { width:100%; }
+  .uc-type { font-family:'Barlow Condensed',sans-serif; font-size:.58rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; padding:.18rem .5rem; margin-bottom:.7rem; display:inline-block; }
+  .type-premium { color:#FFD700; border:1px solid rgba(255,215,0,.25); background:rgba(255,215,0,.04); }
+  .type-standard { color:var(--gray-light); border:1px solid var(--wb); }
+  .uc-name { font-family:'Bebas Neue',sans-serif; font-size:1.15rem; letter-spacing:.04em; color:var(--white); margin-bottom:.45rem; line-height:1.1; }
+  .uc-row { display:flex; align-items:flex-start; gap:.55rem; font-size:.76rem; color:var(--gray-light); margin-bottom:.28rem; line-height:1.4; }
+  .uc-row .ic { color:var(--red); opacity:.7; flex-shrink:0; font-size:.65rem; margin-top:.1rem; }
+  .uc-footer { margin-top:.9rem; padding-top:.8rem; border-top:1px solid var(--wb); display:flex; justify-content:space-between; align-items:center; }
+  .uc-wa { font-family:'Barlow Condensed',sans-serif; font-size:.65rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--red); text-decoration:none; transition:color .18s; }
+  .uc-wa:hover { color:var(--red-bright); }
+  .uc-more { font-family:'Barlow Condensed',sans-serif; font-size:.65rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--gray-mid); text-decoration:none; transition:color .18s; }
+  .uc-more:hover { color:var(--white); }
+
+  /* LIST MODE */
+  .units-grid.list-mode .unit-card { display:grid; grid-template-columns:auto 1fr 1fr auto; align-items:center; gap:1.25rem; padding:1rem 1.25rem; }
+  .units-grid.list-mode .uc-type { margin-bottom:0; }
+  .units-grid.list-mode .uc-name { margin-bottom:0; font-size:1rem; }
+  .units-grid.list-mode .uc-row:not(:first-child) { display:none; }
+  .units-grid.list-mode .uc-footer { margin-top:0; padding-top:0; border-top:none; }
+
+  /* EMPTY */
+  .empty-msg { grid-column:1/-1; padding:4rem 2rem; text-align:center; display:none; }
+  .empty-msg.show { display:block; }
+  .empty-msg p { font-family:'Bebas Neue',sans-serif; font-size:1.8rem; color:#222; margin-bottom:.4rem; }
+  .empty-msg span { font-size:.82rem; color:var(--gray-mid); }
+
+  /* CTA */
+  .cta-strip { margin-top:3.5rem; background:var(--red-dark); padding:2.75rem 3rem; display:flex; align-items:center; justify-content:space-between; gap:2rem; position:relative; overflow:hidden; }
+  .cta-strip::after { content:'G13'; position:absolute; right:-1rem; top:50%; transform:translateY(-50%); font-family:'Bebas Neue',sans-serif; font-size:12rem; color:rgba(0,0,0,.15); line-height:1; pointer-events:none; }
+  .cta-strip h2 { font-family:'Bebas Neue',sans-serif; font-size:2.2rem; color:var(--white); line-height:1; }
+  .cta-strip p { font-size:.82rem; color:rgba(245,240,235,.55); max-width:340px; margin-top:.4rem; }
+  .cta-btns { display:flex; gap:.6rem; position:relative; flex-shrink:0; }
+  .btn-w { font-family:'Barlow Condensed',sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; background:var(--white); color:var(--red-dark); border:none; padding:.8rem 1.75rem; cursor:pointer; text-decoration:none; transition:all .2s; }
+  .btn-w:hover { background:var(--black); color:var(--white); }
+  .btn-ow { font-family:'Barlow Condensed',sans-serif; font-size:.78rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; background:transparent; color:var(--white); border:1px solid rgba(245,240,235,.3); padding:.8rem 1.5rem; cursor:pointer; text-decoration:none; transition:border-color .2s; }
+  .btn-ow:hover { border-color:var(--white); }
+
+  /* FOOTER */
+  footer { background:var(--black); border-top:1px solid var(--wb); padding:2rem 3rem; display:flex; justify-content:space-between; align-items:center; }
+  footer p { font-size:.75rem; color:var(--gray-mid); }
+  .soc { display:flex; gap:1.5rem; }
+  .soc a { font-family:'Barlow Condensed',sans-serif; font-size:.7rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gray-mid); text-decoration:none; transition:color .2s; }
+  .soc a:hover { color:var(--red); }
+
+  /* RESPONSIVE */
+  @media(max-width:1100px) {
+    .page-hero { grid-template-columns:1fr; }
+    .left-panel { position:static; height:auto; padding:2rem 1.5rem; border-right:none; border-bottom:1px solid var(--wb); }
+    .right-panel { padding:2rem 1.5rem; }
+    .units-grid { grid-template-columns:1fr 1fr; }
+    nav { padding:0 1.5rem; }
+    .nav-links { display:none; }
+    .cta-strip { flex-direction:column; text-align:center; padding:2rem 1.5rem; }
+    footer { flex-direction:column; gap:.75rem; padding:1.5rem; }
+  }
+  @media(max-width:600px) {
+    .units-grid { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">G<span>13</span> BJJ</a>
+  <ul class="nav-links">
+    <li><a href="#">Sobre</a></li>
+    <li><a href="#">Metodologia</a></li>
+    <li><a href="#">Faixas</a></li>
+    <li><a href="#" class="active">Unidades</a></li>
+    <li><a href="#">Franquia</a></li>
+    <li><a href="#">News</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Matricule-se</a>
+</nav>
+
+<div class="page-hero">
+
+  <!-- LEFT -->
+  <aside class="left-panel">
+    <div class="panel-eyebrow">Rede G13</div>
+    <h1 class="panel-title">Nossas<br>Unidades<br><em>pelo mundo</em></h1>
+    <p class="panel-sub">Encontre a unidade G13 mais próxima e comece sua jornada no jiu-jitsu.</p>
+
+    <div class="search-tabs">
+      <button class="stab active" data-tab="loc">Por Localização</button>
+      <button class="stab" data-tab="zip">Por Cidade / Bairro</button>
+    </div>
+
+    <div class="loc-panel active" id="locPanel">
+      <div class="dropdown-group">
+        <div class="dropdown-wrap" id="dd-pais">
+          <span class="dropdown-label">País</span>
+          <button class="dropdown-btn" data-dd="pais"><span id="val-pais">Todos os países</span><span class="arrow">▼</span></button>
+          <ul class="dropdown-list" id="list-pais">
+            <li data-val="all" class="selected">Todos os países</li>
+            <li data-val="brasil">Brasil</li>
+            <li data-val="eua">Estados Unidos</li>
+          </ul>
+        </div>
+        <div class="dropdown-wrap" id="dd-estado">
+          <span class="dropdown-label">Estado</span>
+          <button class="dropdown-btn" data-dd="estado"><span id="val-estado">Todos os estados</span><span class="arrow">▼</span></button>
+          <ul class="dropdown-list" id="list-estado">
+            <li data-val="all" class="selected">Todos os estados</li>
+            <li data-val="sp">São Paulo</li>
+            <li data-val="mg">Minas Gerais</li>
+          </ul>
+        </div>
+        <div class="dropdown-wrap" id="dd-tipo">
+          <span class="dropdown-label">Tipo de Unidade</span>
+          <button class="dropdown-btn" data-dd="tipo"><span id="val-tipo">Todos os tipos</span><span class="arrow">▼</span></button>
+          <ul class="dropdown-list" id="list-tipo">
+            <li data-val="all" class="selected">Todos os tipos</li>
+            <li data-val="premium">Premium</li>
+            <li data-val="standard">Standard</li>
+          </ul>
+        </div>
+      </div>
+      <button class="search-btn" id="searchBtn">Buscar Unidades</button>
+    </div>
+
+    <div class="zip-panel" id="zipPanel">
+      <div class="zip-input-wrap">
+        <span class="zip-label">Cidade ou Bairro</span>
+        <input class="zip-input" id="zipInput" type="text" placeholder="Ex: Osasco, Santana, Interlagos...">
+      </div>
+      <button class="search-btn" id="searchBtnZip">Buscar Unidades</button>
+    </div>
+
+    <div class="results-summary">
+      <span class="rs-num" id="rsNum">—</span>
+      <span class="rs-label" id="rsLabel">unidades encontradas</span>
+    </div>
+
+    <div class="panel-stats">
+      <div class="ps-item"><span class="n">100+</span><span class="l">Unidades</span></div>
+      <div class="ps-item"><span class="n">10K+</span><span class="l">Alunos</span></div>
+      <div class="ps-item"><span class="n">30+</span><span class="l">Anos</span></div>
+    </div>
+  </aside>
+
+  <!-- RIGHT -->
+  <div class="right-panel">
+    <div class="map-area">
+      <div class="map-container">
+        <svg class="world-map-svg" viewBox="0 0 860 380" xmlns="http://www.w3.org/2000/svg" id="worldMap"></svg>
+      </div>
+    </div>
+
+    <div class="units-list-area">
+      <div class="list-header">
+        <div class="list-title" id="listTitle">Todas as <span>Unidades</span></div>
+        <div class="view-toggle">
+          <button class="vtog active" data-view="grid" title="Grade">⊞</button>
+          <button class="vtog" data-view="list" title="Lista">☰</button>
+        </div>
+      </div>
+      <div class="units-grid" id="unitsGrid"></div>
+    </div>
+
+    <div class="cta-strip">
+      <div>
+        <h2>Não encontrou sua cidade?</h2>
+        <p>A G13 está em franca expansão. Seja um associado e leve o jiu-jitsu para sua região.</p>
+      </div>
+      <div class="cta-btns">
+        <a href="#" class="btn-w">Seja um Associado</a>
+        <a href="#" class="btn-ow">Fale Conosco</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 G13 BJJ — Todos os direitos reservados.</p>
+  <div class="soc"><a href="#">Instagram</a><a href="#">YouTube</a><a href="#">Facebook</a></div>
+</footer>
+
+<script>
+/* ── DATA ── */
+const UNITS = [
+  { name:"HQ Vila Nova Conceição", prof:"Charles Farias — Duende", addr:"Rua Sampaio Góis, 170 — Vila Nova Conceição, SP", ig:"@g13bjj_hq", wa:"1138466122", tipo:"premium", pais:"brasil", estado:"sp", city:"são paulo", bairro:"vila nova conceição", hq:true },
+  { name:"Osasco", prof:"Charles Farias — Duende", addr:"Av. Maria Campos, 660 — Osasco, SP", ig:"@charlesduende", wa:"11981060255", tipo:"premium", pais:"brasil", estado:"sp", city:"osasco", bairro:"osasco" },
+  { name:"Interlagos", prof:"Uelber Marques Soares — Guri", addr:"Av. Atlântica, 2777 — Jd. Ipanema, SP", ig:"@trimat_academia", wa:"11942624203", tipo:"premium", pais:"brasil", estado:"sp", city:"são paulo", bairro:"interlagos" },
+  { name:"KM 18", prof:"Julio Pinheiro", addr:"Av. Comandante Sampaio, 290 — Osasco, SP", ig:"@g13bjj_km18", wa:"11983659440", tipo:"premium", pais:"brasil", estado:"sp", city:"osasco", bairro:"km 18" },
+  { name:"Ipiranga", prof:"Celso Brito", addr:"Rua Dr. Mário Vicente, 149 — Vila São José, SP", ig:"@g13bjjipiranga", wa:"1145637168", tipo:"premium", pais:"brasil", estado:"sp", city:"são paulo", bairro:"ipiranga" },
+  { name:"Bethaville", prof:"Charles Farias — Duende", addr:"Av. Trindade, 233 — Bethaville I, Barueri, SP", ig:"@g13bjjbethaville", wa:"1126803804", tipo:"premium", pais:"brasil", estado:"sp", city:"barueri", bairro:"bethaville" },
+  { name:"Chácara Santana", prof:"Jamesson da Silva Leite", addr:"Rua Pedro Sardinha, 15 — Jd. Boa Vista, SP", ig:"@g13bjj.chacarasantana", wa:"11947718252", tipo:"premium", pais:"brasil", estado:"sp", city:"são paulo", bairro:"chácara santana" },
+  { name:"Itapecerica da Serra", prof:"Luciano Casacchi", addr:"Rua Feliciano Frizzo — Centro, Itapecerica da Serra, SP", ig:"@g13bjj_itapecerica", wa:"11989938762", tipo:"premium", pais:"brasil", estado:"sp", city:"itapecerica da serra", bairro:"centro" },
+  { name:"Itapevi", prof:"Julio Larusso", addr:"Rua Angelina Barreto Fernandes, 120 — Itapevi, SP", ig:"@g13bjj_itapevi", wa:"11948202097", tipo:"premium", pais:"brasil", estado:"sp", city:"itapevi", bairro:"itapevi" },
+  { name:"Jaguaré", prof:"Victor Hugo Ribeiro", addr:"Av. Gen. Mac Arthur, 1372 — Vila Lageado, SP", ig:"@g13bjj.jaguare", wa:"11995559444", tipo:"premium", pais:"brasil", estado:"sp", city:"são paulo", bairro:"jaguaré" },
+  { name:"Jardim Mutinga", prof:"Percio Gonçalves", addr:"Av. das Esmeraldas, 400 — Jd. Mutinga, Osasco, SP", ig:"@perciogym_g13mutinga", wa:"11965686507", tipo:"premium", pais:"brasil", estado:"sp", city:"osasco", bairro:"jardim mutinga" },
+  { name:"São Miguel", prof:"Joaquim Junior — Joka Junior", addr:"Rua José Carlos Pedroso, 38 — São Miguel Paulista, SP", ig:"@g13bjjsaomiguel", wa:"11933255942", tipo:"premium", pais:"brasil", estado:"sp", city:"são paulo", bairro:"são miguel paulista" },
+  { name:"Vila Mascote", prof:"Fábio Campo", addr:"Av. Santa Catarina, 1016 — Vila Mascote, SP", ig:"@g13bjjvilamascote", wa:"11963859812", tipo:"premium", pais:"brasil", estado:"sp", city:"são paulo", bairro:"vila mascote" },
+  { name:"Santana", prof:"Bruno Cardilo", addr:"Rua Aviador Gil Guilherme, 29 — Santana, SP", ig:"@G13bjj_santana", wa:"11932972500", tipo:"premium", pais:"brasil", estado:"sp", city:"são paulo", bairro:"santana" },
+  { name:"Vila Leopoldina", prof:"Bruno Augusto Gobatto", addr:"Rua Carneiro da Silva, 86 — Vila Leopoldina, SP", ig:"@g13bjjvilaleopoldina", wa:"11971544004", tipo:"premium", pais:"brasil", estado:"sp", city:"são paulo", bairro:"vila leopoldina" },
+  { name:"Vila Romana", prof:"Leandro Alfano Compri", addr:"Rua Fabia, 725 — Vila Romana, SP", ig:"@livingthefightvilaromana", wa:"11991961982", tipo:"premium", pais:"brasil", estado:"sp", city:"são paulo", bairro:"vila romana" },
+  { name:"Osasco – Bela Vista", prof:"Sergio Ferreira", addr:"Av. Lucianinho Melli, 69 — Bela Vista, Osasco, SP", ig:"@academiablackbelt", wa:"11974044194", tipo:"premium", pais:"brasil", estado:"sp", city:"osasco", bairro:"bela vista" },
+  { name:"Futurong", prof:"Gilberto Teixeira Matos", addr:"Av. Orfeo Paravante, 327 — Osasco, SP", ig:"@g13futurong", wa:"11987879882", tipo:"standard", pais:"brasil", estado:"sp", city:"osasco", bairro:"futurong" },
+  { name:"Bela Vista", prof:"André Bonini", addr:"Av. Brigadeiro Luís Antônio, 535 — Bela Vista, SP", ig:"@g13bjjbelavista", wa:"11992486360", tipo:"standard", pais:"brasil", estado:"sp", city:"são paulo", bairro:"bela vista" },
+  { name:"Bertioga", prof:"Wesley Gomes", addr:"Rua Ivo Henrique, 58 — Itapanhaú, Bertioga, SP", ig:"@g13bertioga", wa:"13981038086", tipo:"standard", pais:"brasil", estado:"sp", city:"bertioga", bairro:"bertioga" },
+  { name:"Cristal Alvarenga", prof:"Luiz Pontes", addr:"Estrada do Alvarenga, 2008 — São Paulo, SP", ig:"@g13bjj.cristalalvarenga", wa:"11959573185", tipo:"standard", pais:"brasil", estado:"sp", city:"são paulo", bairro:"alvarenga" },
+  { name:"Barueri", prof:"Willian Reis", addr:"Rua São Fernando, 63 — Barueri, SP", ig:"@g13barueri", wa:"11981403425", tipo:"standard", pais:"brasil", estado:"sp", city:"barueri", bairro:"barueri" },
+  { name:"Capão Redondo", prof:"Heuris Daniel R. de Melo", addr:"Rua Almirante Luís Penido Burnier, 211 — Capão Redondo, SP", ig:"@g13bjjcapaoredondo", wa:"11946297636", tipo:"standard", pais:"brasil", estado:"sp", city:"são paulo", bairro:"capão redondo" },
+  { name:"Cidade das Flores", prof:"Fábio da Silva Marcelino", addr:"Av. Hildebrando de Lima, 977 — Osasco, SP", ig:"@tf13personalstudio", wa:"11984572477", tipo:"standard", pais:"brasil", estado:"sp", city:"osasco", bairro:"cidade das flores" },
+  { name:"Cidade Tiradentes", prof:"—", addr:"Rua dos Têxteis, 580 — São Paulo, SP", ig:"@g13bjjcidadetiradentes", wa:"11999662912", tipo:"standard", pais:"brasil", estado:"sp", city:"são paulo", bairro:"cidade tiradentes" },
+  { name:"Cristal Cocaia", prof:"Alexandre Thadeu / André Alarcon", addr:"Rua Pedro Escobar, 609 — Jd. América, SP", ig:"@g13bjjcocaia", wa:"11995890808", tipo:"standard", pais:"brasil", estado:"sp", city:"são paulo", bairro:"cocaia" },
+  { name:"Cristal Yervant", prof:"Felipe Leite / Edvaldo Pereira", addr:"Av. Yervant Kissajikian, 2781 — São Paulo, SP", ig:"@felipe_leite", wa:"1156269057", tipo:"standard", pais:"brasil", estado:"sp", city:"são paulo", bairro:"americanópolis" },
+  { name:"Embu das Artes", prof:"Iago Sacramento", addr:"Rua Cerqueira César, 948 — Embu das Artes, SP", ig:"@g13bjj.embudasartes", wa:"11948969024", tipo:"standard", pais:"brasil", estado:"sp", city:"embu das artes", bairro:"embu" },
+  { name:"Horto do Ypê", prof:"Marcus Vinícius Lima", addr:"Rua Edith Junqueira de Azevedo Marques, 91 — SP", ig:"@g13bjjhortodoype", wa:"", tipo:"standard", pais:"brasil", estado:"sp", city:"são paulo", bairro:"horto do ypê" },
+  { name:"Itu", prof:"Antonio Arruda", addr:"Rua Arsênio Benedetti, 64 — Itu, SP", ig:"@g13bjj_itu", wa:"11915836684", tipo:"standard", pais:"brasil", estado:"sp", city:"itu", bairro:"itu" },
+  { name:"Jacutinga", prof:"—", addr:"Jacutinga — MG", ig:"—", wa:"", tipo:"standard", pais:"brasil", estado:"mg", city:"jacutinga", bairro:"jacutinga" },
+  { name:"G13 BJJ USA", prof:"—", addr:"United States", ig:"@g13bjjusa", wa:"", tipo:"premium", pais:"eua", estado:"eua", city:"usa", bairro:"usa" },
+];
+
+/* ── DOT MAP ── */
+/* Continent shape as rows of [startX, endX, y, step] */
+const MAP_ROWS = [
+  // North America
+  [100,170,60,8],[90,180,68,8],[85,210,76,8],[85,230,84,8],[90,240,92,8],[95,245,100,8],
+  [100,240,108,8],[110,235,116,8],[120,225,124,8],[135,230,132,8],[145,230,140,8],
+  // Central America
+  [210,270,108,8],[215,275,116,8],[220,280,124,8],[225,275,132,8],
+  // South America
+  [290,365,180,8],[285,375,188,8],[285,380,196,8],[285,380,204,8],[285,380,212,8],
+  [285,378,220,8],[288,372,228,8],[292,368,236,8],[296,363,244,8],[300,355,252,8],
+  [305,345,260,8],[308,338,268,8],[312,332,276,8],[315,325,284,8],[318,320,292,8],
+  // Europe
+  [390,420,52,8],[385,435,60,8],[385,445,68,8],[385,450,76,8],[387,448,84,8],[390,445,92,8],
+  [392,442,100,8],[394,440,108,8],[396,435,116,8],[398,430,124,8],
+  // Africa
+  [395,455,132,8],[390,460,140,8],[390,460,148,8],[390,460,156,8],[390,460,164,8],
+  [392,455,172,8],[395,450,180,8],[397,445,188,8],[400,440,196,8],[403,435,204,8],
+  [406,428,212,8],[410,422,220,8],[413,418,228,8],[415,415,236,8],
+  // Europe east / Middle East
+  [445,490,60,8],[445,510,68,8],[445,515,76,8],[448,515,84,8],[450,510,92,8],
+  [452,505,100,8],[455,500,108,8],[458,495,116,8],
+  // Asia
+  [480,670,52,8],[475,685,60,8],[470,695,68,8],[468,700,76,8],[468,705,84,8],
+  [470,705,92,8],[472,700,100,8],[475,695,108,8],[478,685,116,8],[482,675,124,8],
+  [486,665,132,8],[490,655,140,8],[495,645,148,8],[500,635,156,8],[505,625,164,8],
+  [510,620,172,8],[515,615,180,8],
+  // Japan
+  [710,730,72,8],[712,732,80,8],[714,728,88,8],
+  // SE Asia
+  [590,630,188,8],[595,625,196,8],[600,620,204,8],[605,615,212,8],
+  // Oceania
+  [635,695,252,8],[630,700,260,8],[628,698,268,8],[630,695,276,8],[632,690,284,8],
+  [635,685,292,8],[638,680,300,8],
+  [715,740,252,8],[718,738,260,8],
+];
+
+/* G13 presence dots [x, y, label] */
+const G13_LOCS = [
+  [323,218,'São Paulo'], [318,214,''], [328,222,''], [315,210,''], [330,215,''],
+  [320,225,''], [325,212,''], [312,218,''], [335,220,''],
+  [316,208,''], [327,228,''], [340,215,''], [310,222,''],
+  [333,210,''], [322,230,''], [345,218,''],
+  [330,200,'MG'],
+  [175,128,'USA'],
+];
+
+(function buildMap(){
+  const svg = document.getElementById('worldMap');
+  // background dots
+  MAP_ROWS.forEach(([x0,x1,y,step])=>{
+    for(let x=x0;x<=x1;x+=step){
+      const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      c.setAttribute('cx',x); c.setAttribute('cy',y); c.setAttribute('r','2');
+      c.classList.add('map-dot');
+      svg.appendChild(c);
+    }
+  });
+  // active G13 dots
+  G13_LOCS.forEach(([x,y,lbl])=>{
+    const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx',x); c.setAttribute('cy',y); c.setAttribute('r','3.5');
+    c.classList.add('map-dot','active','pulse');
+    svg.appendChild(c);
+    if(lbl){
+      const t = document.createElementNS('http://www.w3.org/2000/svg','text');
+      t.setAttribute('x',x+5); t.setAttribute('y',y+4);
+      t.setAttribute('fill','rgba(220,80,80,0.9)');
+      t.setAttribute('font-size','7.5');
+      t.setAttribute('font-family','Barlow Condensed,sans-serif');
+      t.setAttribute('font-weight','700');
+      t.setAttribute('letter-spacing','0.12em');
+      t.textContent = lbl.toUpperCase();
+      svg.appendChild(t);
+    }
+  });
+})();
+
+/* ── DROPDOWNS ── */
+let filters = { pais:'all', estado:'all', tipo:'all' };
+
+document.querySelectorAll('.dropdown-btn').forEach(btn=>{
+  btn.addEventListener('click', e=>{
+    const id = 'dd-'+btn.dataset.dd;
+    const wrap = document.getElementById(id);
+    const isOpen = wrap.classList.contains('open');
+    document.querySelectorAll('.dropdown-wrap').forEach(w=>{w.classList.remove('open');w.querySelector('.dropdown-list').classList.remove('open');});
+    if(!isOpen){ wrap.classList.add('open'); wrap.querySelector('.dropdown-list').classList.add('open'); }
+    e.stopPropagation();
+  });
+});
+
+document.querySelectorAll('.dropdown-list li').forEach(li=>{
+  li.addEventListener('click', e=>{
+    const list = li.closest('.dropdown-list');
+    const wrap = li.closest('.dropdown-wrap');
+    const key = wrap.id.replace('dd-','');
+    list.querySelectorAll('li').forEach(x=>x.classList.remove('selected'));
+    li.classList.add('selected');
+    document.getElementById('val-'+key).textContent = li.textContent;
+    filters[key] = li.dataset.val;
+    wrap.classList.remove('open'); list.classList.remove('open');
+    e.stopPropagation();
+  });
+});
+document.addEventListener('click',()=>{
+  document.querySelectorAll('.dropdown-wrap').forEach(w=>{w.classList.remove('open');w.querySelector('.dropdown-list').classList.remove('open');});
+});
+
+/* ── TABS ── */
+document.querySelectorAll('.stab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.stab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    if(tab.dataset.tab==='loc'){
+      document.getElementById('locPanel').classList.add('active');
+      document.getElementById('zipPanel').classList.remove('active');
+    } else {
+      document.getElementById('zipPanel').classList.add('active');
+      document.getElementById('locPanel').classList.remove('active');
+    }
+  });
+});
+
+/* ── RENDER ── */
+function renderCard(u){
+  const typeClass = u.tipo==='premium'?'type-premium':'type-standard';
+  const typeLabel = u.tipo==='premium'?'Premium':'Standard';
+  const hqBadge = u.hq ? `<span style="font-family:'Barlow Condensed',sans-serif;font-size:.55rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red);border:1px solid rgba(204,0,0,.3);padding:.1rem .4rem;margin-left:.4rem;vertical-align:middle;">HQ</span>` : '';
+  return `<div class="unit-card">
+    <span class="uc-type ${typeClass}">${typeLabel}</span>
+    <div class="uc-name">${u.name}${hqBadge}</div>
+    <div class="uc-row"><span class="ic">▸</span><span>${u.prof}</span></div>
+    <div class="uc-row"><span class="ic">◎</span><span>${u.addr}</span></div>
+    ${u.ig!=='—'?`<div class="uc-row"><span class="ic">✦</span><span>${u.ig}</span></div>`:''}
+    <div class="uc-footer">
+      ${u.wa?`<a href="https://wa.me/55${u.wa}" class="uc-wa">WhatsApp →</a>`:'<span></span>'}
+      <a href="#" class="uc-more">Ver mais →</a>
+    </div>
+  </div>`;
+}
+
+function runSearch(list){
+  const grid = document.getElementById('unitsGrid');
+  document.getElementById('rsNum').textContent = list.length;
+  document.getElementById('rsLabel').textContent = list.length===1?'unidade encontrada':'unidades encontradas';
+  if(list.length===0){
+    grid.innerHTML = `<div class="empty-msg show"><p>Nenhuma unidade</p><span>Tente outros filtros ou busque por cidade.</span></div>`;
+  } else {
+    grid.innerHTML = list.map(renderCard).join('');
+  }
+}
+
+document.getElementById('searchBtn').addEventListener('click',()=>{
+  const res = UNITS.filter(u=>{
+    const mp = filters.pais==='all'||u.pais===filters.pais;
+    const me = filters.estado==='all'||u.estado===filters.estado;
+    const mt = filters.tipo==='all'||u.tipo===filters.tipo;
+    return mp&&me&&mt;
+  });
+  runSearch(res);
+  document.getElementById('unitsGrid').scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+document.getElementById('searchBtnZip').addEventListener('click',()=>{
+  const q = document.getElementById('zipInput').value.toLowerCase().trim();
+  if(!q){ runSearch(UNITS); return; }
+  const res = UNITS.filter(u=>
+    u.name.toLowerCase().includes(q)||
+    u.city.toLowerCase().includes(q)||
+    u.bairro.toLowerCase().includes(q)||
+    u.addr.toLowerCase().includes(q)||
+    u.prof.toLowerCase().includes(q)
+  );
+  runSearch(res);
+});
+document.getElementById('zipInput').addEventListener('keydown',e=>{if(e.key==='Enter') document.getElementById('searchBtnZip').click();});
+
+/* ── VIEW TOGGLE ── */
+document.querySelectorAll('.vtog').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.vtog').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const grid = document.getElementById('unitsGrid');
+    if(btn.dataset.view==='list') grid.classList.add('list-mode');
+    else grid.classList.remove('list-mode');
+  });
+});
+
+/* ── INIT ── */
+runSearch(UNITS);
+</script>
+</body>
+</html>
